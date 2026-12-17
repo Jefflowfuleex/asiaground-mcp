@@ -1,3 +1,13 @@
+> **Rebranded to GroundCall (Global)**
+>
+> AsiaGround has been rebranded and expanded globally as **GroundCall** — *"Software has Tool Call. The physical world has GroundCall."*
+>
+> - **New GitHub Repository:** https://github.com/Jefflowfuleex/groundcall-mcp
+> - **New Global Landing Page & Simulator:** https://jefflowfuleex.github.io/groundcall-mcp/
+> - **New Google A2A Agent Card:** https://jefflowfuleex.github.io/groundcall-mcp/.well-known/agent.json
+>
+> This repository is kept as a redirect archive. Please use groundcall-mcp for all new integrations.
+
 # AsiaGround MCP & A2A
 
 **The A2A & MCP ground-execution layer for Singapore, China, Southeast Asia, and India.**
