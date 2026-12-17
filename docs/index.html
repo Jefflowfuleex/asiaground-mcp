@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AsiaGround — A2A &amp; MCP Ground-Execution Layer for APAC</title>
+  <meta name="description" content="The A2A &amp; MCP ground-execution layer for Singapore, China, Southeast Asia, and India. Deterministic USD pricing, strict whitelist compliance screening, and structured geotagged evidence." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">AG</span>
+        <span class="brand-name">AsiaGround</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#coverage">Coverage</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#compliance">Compliance</a>
+        <a class="nav-pill" href="./.well-known/agent.json">Agent Card</a>
+        <a class="nav-pill nav-pill-dark" href="https://github.com/Jefflowfuleex/asiaground-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">A2A + MCP Protocol &middot; Sandbox Preview</div>
+        <h1>The A2A &amp; MCP ground-execution layer for Singapore, China, Southeast Asia, and India.</h1>
+        <p class="hero-lead">
+          A Singapore-operated dispatch interface that lets AI agents quote, compliance-screen, and order physical commercial verifications across 20 APAC hubs with deterministic USD pricing and structured English evidence.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#simulator">Test Quote &amp; Compliance Simulator</a>
+          <a class="btn btn-secondary" href="./.well-known/agent.json">Inspect <code>/.well-known/agent.json</code></a>
+        </div>
+        <dl class="metrics-strip">
+          <div>
+            <dt>Regions</dt>
+            <dd>SG &middot; CN &middot; SEA &middot; IN</dd>
+          </div>
+          <div>
+            <dt>Core Hubs</dt>
+            <dd>20 Cities</dd>
+          </div>
+          <div>
+            <dt>Starting Rate</dt>
+            <dd>US$30 / hr</dd>
+          </div>
+          <div>
+            <dt>Compliance Gate</dt>
+            <dd>5 Whitelisted Classes</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="coverage" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Coverage &amp; Transparent Pricing</h2>
+          <p>Flat hourly rates in USD with explicit regional minimums. Actual local transit receipts are billed at cost only with prior approval.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Region</th>
+                <th>Core Cities</th>
+                <th>Remote Verification</th>
+                <th>On-Site Execution</th>
+                <th>Typical SLA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SG</strong> &middot; Singapore</td>
+                <td>Singapore</td>
+                <td class="mono">US$35/hr &middot; 1h min (US$35)</td>
+                <td class="mono">US$50/hr &middot; 2h min (US$100)</td>
+                <td class="mono">2&ndash;6h remote / 4&ndash;12h on-site</td>
+              </tr>
+              <tr>
+                <td><strong>CN</strong> &middot; China</td>
+                <td>Shenzhen, Shanghai, Beijing, Guangzhou, Yiwu, Hangzhou, Suzhou</td>
+                <td class="mono">US$30/hr &middot; 1h min (US$30)</td>
+                <td class="mono">US$30/hr &middot; 3h min (US$90)</td>
+                <td class="mono">2&ndash;6h remote / 12&ndash;24h on-site</td>
+              </tr>
+              <tr>
+                <td><strong>SEA</strong> &middot; Southeast Asia</td>
+                <td>Kuala Lumpur, Bangkok, Jakarta, Ho Chi Minh City, Hanoi, Manila</td>
+                <td class="mono">US$30/hr &middot; 1h min (US$30)</td>
+                <td class="mono">US$30/hr &middot; 2h min (US$60)</td>
+                <td class="mono">2&ndash;8h remote / 12&ndash;24h on-site</td>
+              </tr>
+              <tr>
+                <td><strong>IN</strong> &middot; India</td>
+                <td>Bengaluru, Mumbai, Delhi NCR, Hyderabad, Chennai, Pune</td>
+                <td class="mono">US$30/hr &middot; 1h min (US$30)</td>
+                <td class="mono">US$30/hr &middot; 2h min (US$60)</td>
+                <td class="mono">2&ndash;8h remote / 12&ndash;24h on-site</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive Quote &amp; Compliance Simulator</h2>
+          <p>Runs the exact same whitelist compliance engine and pricing rules as the <code>asiaground-mcp</code> server. Test an approved commercial quote or a prohibited task block live.</p>
+        </div>
+
+        <div class="preset-row" aria-label="Quick presets">
+          <span class="preset-label">Presets:</span>
+          <button type="button" class="preset-btn" data-preset="cn_factory">Shenzhen Factory Check (Approved)</button>
+          <button type="button" class="preset-btn" data-preset="sg_storefront">Singapore Storefront Photo (Approved)</button>
+          <button type="button" class="preset-btn" data-preset="cn_phone">Yiwu Remote Phone Check (Approved)</button>
+          <button type="button" class="preset-btn" data-preset="in_sample">Bengaluru Sample Inspection (Approved)</button>
+          <button type="button" class="preset-btn preset-btn-danger" data-preset="blocked_residence">Private Residence Surveillance (Blocked)</button>
+        </div>
+
+        <div class="sim-grid">
+          <form id="quote-form" class="card form-card">
+            <div class="field-row">
+              <label class="field">
+                <span>Region</span>
+                <select id="region" name="region">
+                  <option value="CN">CN &mdash; China</option>
+                  <option value="SG">SG &mdash; Singapore</option>
+                  <option value="SEA">SEA &mdash; Southeast Asia</option>
+                  <option value="IN">IN &mdash; India</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>City</span>
+                <select id="city" name="city"></select>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Execution Mode</span>
+                <select id="mode" name="mode">
+                  <option value="on_site">on_site (Physical Ground Check)</option>
+                  <option value="remote">remote (Phone / WeChat / Registry)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Estimated Hours</span>
+                <input id="hours" name="hours" type="number" min="1" max="40" step="1" value="3" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Whitelisted Task Category</span>
+              <select id="category" name="category">
+                <option value="supplier_factory_verification">supplier_factory_verification</option>
+                <option value="storefront_photo_check">storefront_photo_check</option>
+                <option value="local_phone_registry_check">local_phone_registry_check</option>
+                <option value="sample_pickup_inspection">sample_pickup_inspection</option>
+                <option value="lawful_business_errand">lawful_business_errand</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Target Commercial Location (optional)</span>
+              <input id="location" name="location" type="text" placeholder="e.g. Bao'an Industrial Park, Shenzhen" />
+            </label>
+
+            <label class="field">
+              <span>Task Description</span>
+              <textarea id="description" name="description" rows="4" placeholder="Describe the commercial verification required..."></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Run <code>quote_task</code></button>
+              <button type="button" id="simulate-order-btn" class="btn btn-secondary">Preview <code>create_order</code></button>
+            </div>
+          </form>
+
+          <div class="card output-card">
+            <div class="output-header">
+              <span class="output-title">Engine Output</span>
+              <span id="compliance-badge" class="badge badge-neutral">READY</span>
+            </div>
+            <div id="quote-summary" class="quote-summary"></div>
+            <pre id="json-output" class="code-block"><code></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Quickstart: MCP Server &amp; A2A Discovery</h2>
+          <p>Zero external runtime dependencies. Runs on Node.js 18+ over standard MCP stdio JSON-RPC 2.0, paired with a static Google A2A Agent Card.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>MCP Client Configuration</h3>
+              <button type="button" class="copy-btn" data-copy-target="mcp-snippet">Copy</button>
+            </div>
+            <pre id="mcp-snippet" class="code-block"><code>{
+  "mcpServers": {
+    "asiaground": {
+      "command": "node",
+      "args": ["/path/to/asiaground-mcp/bin/asiaground-mcp.js"]
+    }
+  }
+}</code></pre>
+            <p class="card-note">
+              Exposed tools: <code>list_regions</code>, <code>quote_task</code>, <code>create_order</code>, <code>get_order_status</code>.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>A2A Agent Card Discovery</h3>
+              <button type="button" class="copy-btn" data-copy-target="a2a-snippet">Copy</button>
+            </div>
+            <pre id="a2a-snippet" class="code-block"><code>curl -s https://jefflowfuleex.github.io/asiaground-mcp/.well-known/agent.json</code></pre>
+            <p class="card-note">
+              Direct endpoint: <a href="./.well-known/agent.json"><code>https://jefflowfuleex.github.io/asiaground-mcp/.well-known/agent.json</code></a>
+            </p>
+            <div class="tool-list">
+              <div><strong>1.</strong> <code>list_regions</code> &mdash; Query cities, rates, minimums, SLAs</div>
+              <div><strong>2.</strong> <code>quote_task</code> &mdash; Mandatory compliance screen + USD quote</div>
+              <div><strong>3.</strong> <code>create_order</code> &mdash; Deterministic <code>AG-YYYYMMDD</code> order ID</div>
+              <div><strong>4.</strong> <code>get_order_status</code> &mdash; Poll status + structured evidence</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compliance" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Strict Whitelist Compliance Policy</h2>
+          <p>Every request is screened before quoting or order creation. Only explicitly whitelisted B2B commercial tasks are accepted.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 class="policy-title policy-allow">Explicitly Permitted (Whitelist)</h3>
+            <ul class="policy-list">
+              <li><code>storefront_photo_check</code> &mdash; Public retail signage, exterior photos, and operating hours.</li>
+              <li><code>supplier_factory_verification</code> &mdash; Commercial supplier, warehouse, or factory presence verification.</li>
+              <li><code>local_phone_registry_check</code> &mdash; Local-language business calls, WeChat/WhatsApp business checks, and public registry lookups.</li>
+              <li><code>sample_pickup_inspection</code> &mdash; Authorized commercial sample pickup, checklist photo inspection, and courier drop-off.</li>
+              <li><code>lawful_business_errand</code> &mdash; Trade-show booth checks, public brochure collection, and lawful B2B document delivery.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 class="policy-title policy-block">Explicitly Prohibited (Blocklist)</h3>
+            <ul class="policy-list">
+              <li>Private residences, residential addresses, personal surveillance, or stalking.</li>
+              <li>Government, military, defense, police, customs, or restricted facility photography/entry.</li>
+              <li>Harassment, intimidation, prank/spam calls, deceptive impersonation, or doxxing.</li>
+              <li>Weapons, narcotics, counterfeit goods, contraband, or regulated/controlled substances.</li>
+              <li>Physical cash couriering, OTC crypto handoffs, bullion transfers, or third-party bank actions.</li>
+              <li>Licensed medical advice, legal representation, or fraudulent notarization/forgeries.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sandbox-banner" role="note">
+          <strong>Sandbox Preview Notice:</strong> Orders currently route through operator invoice approval (<code>payment_status: "awaiting_invoice_approval"</code>); live Stripe auto-checkout is enabled per verified partner.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>AsiaGround</strong> &middot; Singapore-operated APAC ground-execution layer for AI agents.
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Jefflowfuleex/asiaground-mcp" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="./.well-known/agent.json">A2A Agent Card</a>
+        <a href="https://github.com/Jefflowfuleex/asiaground-mcp/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

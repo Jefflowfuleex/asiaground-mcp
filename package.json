@@ -1,0 +1,33 @@
+{
+  "name": "asiaground-mcp",
+  "version": "0.1.0",
+  "description": "A2A & MCP ground-execution API for AI agents across Singapore, China, Southeast Asia, and India.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "asiaground-mcp": "bin/asiaground-mcp.js"
+  },
+  "scripts": {
+    "start": "node bin/asiaground-mcp.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "a2a",
+    "ai-agents",
+    "singapore",
+    "china",
+    "southeast-asia",
+    "india",
+    "ground-verification"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jefflowfuleex/asiaground-mcp.git"
+  },
+  "homepage": "https://jefflowfuleex.github.io/asiaground-mcp/"
+}
