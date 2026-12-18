@@ -3,8 +3,8 @@
 > AsiaGround has been rebranded and expanded globally as **GroundCall** — *"Software has Tool Call. The physical world has GroundCall."*
 >
 > - **New GitHub Repository:** https://github.com/Jefflowfuleex/groundcall-mcp
-> - **New Global Landing Page & Simulator:** https://jefflowfuleex.github.io/groundcall-mcp/
-> - **New Google A2A Agent Card:** https://jefflowfuleex.github.io/groundcall-mcp/.well-known/agent.json
+> - **New Global Landing Page & Simulator:** https://agents.talentpool.com.sg/
+> - **New Google A2A Agent Card:** https://agents.talentpool.com.sg/.well-known/agent.json
 >
 > This repository is kept as a redirect archive. Please use groundcall-mcp for all new integrations.
 
