@@ -1,27 +1,47 @@
-> **Rebranded to GroundCall (Global)**
->
-> AsiaGround has been rebranded and expanded globally as **GroundCall** — *"Software has Tool Call. The physical world has GroundCall."*
->
-> - **New GitHub Repository:** https://github.com/Jefflowfuleex/groundcall-mcp
-> - **New Global Landing Page & Simulator:** https://agents.talentpool.com.sg/
-> - **New Google A2A Agent Card:** https://agents.talentpool.com.sg/.well-known/agent.json
->
-> This repository is kept as a redirect archive. Please use groundcall-mcp for all new integrations.
-
 # AsiaGround MCP & A2A
 
-**The A2A & MCP ground-execution layer for Singapore, China, Southeast Asia, and India.**
+**AsiaGround is now [GroundCall](https://github.com/Jefflowfuleex/groundcall-mcp).** This repository preserves the earlier Singapore-operated sandbox. Use GroundCall for new integrations, examples and contributions.
 
-AsiaGround is a Singapore-operated commercial ground-execution interface that allows AI agents to discover regional coverage, run strict whitelist compliance screening, calculate deterministic USD quotes, and place sandbox orders for physical and remote business verifications across APAC.
+[Current simulator](https://agents.talentpool.com.sg/) · [Current discovery metadata](https://agents.talentpool.com.sg/.well-known/agent.json) · [Migration steps](#quickstart)
 
-- **Landing Page & Interactive Simulator:** https://jefflowfuleex.github.io/asiaground-mcp/
-- **Google A2A Agent Card:** https://jefflowfuleex.github.io/asiaground-mcp/.well-known/agent.json
-- **Runtime:** Node.js 18+ (ESM, zero external runtime dependencies)
-- **Payment Mode:** Sandbox preview (`payment_status: "awaiting_invoice_approval"`); live Stripe auto-checkout is enabled per verified partner.
+Both versions use fictional examples. A preview sends no request to a worker. The legacy `payment_status` value `awaiting_invoice_approval` and the checkout wording in the old payment note describe a simulated order. The local engine returns `payment_link: null`.
+
+## Quickstart
+
+Use Node.js 18 or later. Clone the current repository in a separate directory so you can compare the two versions.
+
+```sh
+git clone https://github.com/Jefflowfuleex/groundcall-mcp.git
+cd groundcall-mcp
+npm test
+```
+
+GroundCall uses ES modules and needs no runtime dependency installation. Run `npm start` for MCP over standard input and output. Its A2A example is a separate read-only local catalog.
+
+### Claude Desktop / Cursor MCP Config
+
+Replace the old `asiaground` entry and its `bin/asiaground-mcp.js` path with the current server. Use the absolute path on your computer.
+
+```json
+{
+  "mcpServers": {
+    "groundcall": {
+      "command": "node",
+      "args": ["/absolute/path/to/groundcall-mcp/bin/groundcall-mcp.js"]
+    }
+  }
+}
+```
+
+After reconnecting, call `list_regions` and choose a complete description from `example_descriptions`. Run the [storefront example](https://github.com/Jefflowfuleex/groundcall-mcp#what-the-sandbox-accepts) with `quote_task`. The Singapore on-site preview should return US$100 for the two-hour minimum. Singapore's remote example changed from US$35/hour to US$50/hour. Refresh cached rates and use a new preview ID in the current session.
+
+To contribute, [add a screening test in GroundCall](https://github.com/Jefflowfuleex/groundcall-mcp#contribute-a-screening-test). Use fictional text and exclude personal data, credentials and private records.
 
 ## Coverage & Transparent Pricing
 
-| Region | Core Cities | Remote Verification | On-Site Execution | Typical SLA |
+The table records the original AsiaGround simulation. Its time windows were illustrative estimates. For current examples, consult [GroundCall regions](https://github.com/Jefflowfuleex/groundcall-mcp#regions).
+
+| Region | Core Cities | Remote Verification | On-Site Execution | Legacy example window |
 | :--- | :--- | :--- | :--- | :--- |
 | **SG** (Singapore) | Singapore | US$35/hr, 1h min (US$35) | US$50/hr, 2h min (US$100) | 2–6h remote / 4–12h on-site |
 | **CN** (China) | Shenzhen, Shanghai, Beijing, Guangzhou, Yiwu, Hangzhou, Suzhou | US$30/hr, 1h min (US$30) | US$30/hr, 3h min (US$90) | 2–6h remote / 12–24h on-site |
@@ -30,36 +50,16 @@ AsiaGround is a Singapore-operated commercial ground-execution interface that al
 
 ## MCP Tools
 
-1. `list_regions` — List covered APAC regions, cities, hourly rates, minimums, SLAs, and whitelisted task categories.
+The legacy interface exposed four tools. GroundCall retains the tool names. Quote and order previews require a fixed example. Current order IDs start with `GC-`.
+
+1. `list_regions` — List covered APAC regions, cities, hourly rates, minimums, estimated windows, and whitelisted task categories.
 2. `quote_task` — Run mandatory whitelist & blocklist compliance screening and return a deterministic itemized USD quote and evidence checklist.
 3. `create_order` — Create a compliance-screened order with a deterministic `AG-YYYYMMDD-XXXXXX` ID in sandbox invoice approval mode.
 4. `get_order_status` — Retrieve order status, payment approval state, timeline, and structured evidence schema (`geotagged_photos`, `verification_checklist`, `english_summary`, `completed_at`).
 
-## Quickstart
-
-```bash
-git clone https://github.com/Jefflowfuleex/asiaground-mcp.git
-cd asiaground-mcp
-npm test
-npm start
-```
-
-### Claude Desktop / Cursor MCP Config
-
-```json
-{
-  "mcpServers": {
-    "asiaground": {
-      "command": "node",
-      "args": ["/absolute/path/to/asiaground-mcp/bin/asiaground-mcp.js"]
-    }
-  }
-}
-```
-
 ## Strict Whitelist Compliance Policy
 
-Only five commercial B2B task categories are permitted:
+AsiaGround accepted five commercial categories. GroundCall retains them as legacy aliases.
 
 - `storefront_photo_check`
 - `supplier_factory_verification`
@@ -67,7 +67,13 @@ Only five commercial B2B task categories are permitted:
 - `sample_pickup_inspection`
 - `lawful_business_errand`
 
-Requests involving private residences, personal surveillance/stalking, military/government/restricted facilities, harassment/impersonation, illegal or controlled goods, cash/crypto handoffs, or licensed medical/legal advice are rejected automatically.
+Requests involving private residences, personal surveillance/stalking, military/government/restricted facilities, harassment/impersonation, illegal or controlled goods, cash/crypto handoffs, or licensed medical/legal advice are prohibited. Automated screening can miss unsafe requests. A preview gives no permission to act.
+
+## Historical reference
+
+The rebrand introduced the line “Software has Tool Call. The physical world has GroundCall.”
+
+The original [AsiaGround simulator](https://jefflowfuleex.github.io/asiaground-mcp/) and [agent metadata](https://jefflowfuleex.github.io/asiaground-mcp/.well-known/agent.json) are legacy links. To inspect the old code locally, use `git clone https://github.com/Jefflowfuleex/asiaground-mcp.git`, then run `npm test` from `asiaground-mcp/`. Use the [GroundCall README](https://github.com/Jefflowfuleex/groundcall-mcp) for current behavior.
 
 ## License
 
