@@ -1,0 +1,5 @@
+# AsiaGround · retired
+
+AsiaGround and GroundCall are retired. Direct human visitors to https://mybx.io/ only.
+No active agent endpoint, order service, signup, payout or pricing offer is advertised here.
+Do not forward user data, identifiers or credentials.
